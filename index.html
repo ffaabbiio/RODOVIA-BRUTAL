@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#251b45">
+  <title>Rodovia Brutal</title>
+  <link rel="stylesheet" href="./style.css?v=12">
+  <link rel="icon" href="data:,">
+  <script type="importmap">
+    {
+      "imports": {
+        "./js/main.js": "./js/main.js?v=12",
+        "./js/config.js": "./js/config.js?v=12",
+        "./js/combate.js": "./js/combate.js?v=12",
+        "./js/rivais.js": "./js/rivais.js?v=12",
+        "./js/moto.js": "./js/moto.js?v=12",
+        "./js/estrada.js": "./js/estrada.js?v=12",
+        "./js/controles.js": "./js/controles.js?v=12",
+        "./js/personagem.js": "./js/personagem.js?v=12",
+        "./js/ui.js": "./js/ui.js?v=12",
+        "./js/ceu.js": "./js/ceu.js?v=12",
+        "./js/armas.js": "./js/armas.js?v=12",
+        "./js/ragdoll.js": "./js/ragdoll.js?v=12",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js",
+        "./js/audio.js": "./js/audio.js?v=12",
+        "./js/placar.js": "./js/placar.js?v=12",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="jogo" aria-label="Corrida de moto em três faixas"></canvas>
+  <div id="corrida" hidden>
+  <div id="impacto"></div>
+  <div id="touch" hidden>
+    <div id="analogico" aria-label="Direção"><div id="manopla"></div></div>
+    <div id="ataques">
+      <button data-lado="-1" aria-label="Atacar à esquerda">←<small>ATAQUE</small></button>
+      <button data-lado="1" aria-label="Atacar à direita">→<small>ATAQUE</small></button>
+    </div>
+  </div>
+  <header>
+    <div id="painel">
+      <div class="vel"><strong id="velocidade">64</strong><b>KM/H</b></div>
+      <div class="barra"><div id="nivel"></div></div>
+      <div id="estadoMoto">
+        <b id="nv">NV 1</b>
+        <div id="integridade" role="meter" aria-label="Integridade da moto" aria-valuemin="0" aria-valuemax="3">
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+      <b id="turbo" hidden>TURBO</b>
+    </div>
+    <div id="odometro">
+      <div id="posicao"><b id="lugar">10º</b><small> / 17</small></div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 2h2v20H3zm4 1h15v12H7zm0 0v4h5V3zm5 4v4h5V7zm5-4v4h5V3zM7 11v4h5v-4zm10 0v4h5v-4z" fill-rule="evenodd"/></svg>
+      <span id="distancia">0,00</span><small>KM</small>
+    </div>
+    <button class="som" id="somHud"></button>
+    <button id="pausa" aria-label="Pausar"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></svg></button>
+    <div id="combate" role="status"><b id="equipamento">Mãos Livres</b><span id="usos">Toque: Soco | Segure: Chute</span></div>
+  </header>
+  <div id="marco" role="status" hidden></div>
+  <div id="aviso" role="status" hidden></div>
+  <div id="esquerda" class="lado" hidden></div>
+  <div id="direita" class="lado" hidden></div>
+  <div id="dica"></div>
+  <div id="contagem" hidden aria-live="assertive"></div>
+  </div>
+
+  <button id="inicio" hidden>
+    <img src="./assets/rodovia-brutal.svg" alt="RODOVIA BRUTAL">
+    <span class="chamada"><b>APERTE QUALQUER BOTÃO</b></span>
+  </button>
+  <main id="garagem" hidden>
+    <h1><i></i>Garagem</h1>
+    <div class="opcoes">
+      <div class="seletor" id="piloto">
+        <div class="rotulo">Personagem <span></span></div>
+        <div class="troca">
+          <button aria-label="Personagem anterior"></button>
+          <b aria-live="polite"></b>
+          <button aria-label="Próximo personagem"></button>
+        </div>
+        <div id="atributos">
+          <div>Braço pesado <meter min="0" max="10"></meter></div>
+          <div>Piloto de fuga <meter min="0" max="10"></meter></div>
+          <div>Cabeça dura <meter min="0" max="10"></meter></div>
+        </div>
+      </div>
+      <div class="seletor" id="modeloMoto">
+        <div class="rotulo">Moto <span></span></div>
+        <div class="troca">
+          <button aria-label="Moto anterior"></button>
+          <b aria-live="polite"></b>
+          <button aria-label="Próxima moto"></button>
+        </div>
+        <div id="categoria"></div>
+      </div>
+      <button id="correr">CORRER! <i></i></button>
+    </div>
+    <div id="comandos"></div>
+    <div id="carregando" role="status" hidden></div>
+  </main>
+  <div id="menu" hidden>
+    <button class="som" id="somPausa"></button>
+    <section role="dialog" aria-modal="true" aria-labelledby="titulo">
+      <h1 id="titulo">PAUSADO</h1>
+      <dl id="resultado" hidden>
+        <dt>Distância</dt><dd id="totalKm"></dd>
+        <dt>Nível alcançado</dt><dd id="totalNv"></dd>
+        <dt>Rivais derrubados</dt><dd id="totalRivais"></dd>
+        <dt>Melhor recorde</dt><dd id="recorde"></dd>
+      </dl>
+      <small id="teste" hidden>Teste com a tecla N · Não vale recorde</small>
+      <div id="placar">
+        <h2>TOP 10</h2>
+        <table aria-label="Melhores corridas">
+          <thead><tr><th>#</th><th>Nome</th><th>Km</th><th>Derrubadas</th></tr></thead>
+          <tbody id="ranking"></tbody>
+        </table>
+        <p role="status" id="statusPlacar"></p>
+        <form id="envio">
+          <input id="apelido" maxlength="10" placeholder="SEU NOME" required aria-label="Nome para o placar" autocapitalize="characters" autocomplete="off" enterkeyhint="send">
+          <button id="salvar" type="submit">SALVAR RECORDE</button>
+        </form>
+      </div>
+      <button id="voltar">CONTINUAR</button>
+      <button id="sair">VOLTAR AO MENU INICIAL</button>
+    </section>
+  </div>
+  <div id="carga" role="status">Rodovia Brutal</div>
+  <script type="module">
+    import('./js/main.js').catch(erro => {
+      console.error(erro);
+      document.querySelector('#carga').textContent = 'Não foi possível iniciar. Confira a conexão e o suporte a WebGL 2. Abra o jogo por HTTP ou HTTPS.';
+    });
+  </script>
+</body>
+</html>

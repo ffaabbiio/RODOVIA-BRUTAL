@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 825 329">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#d5eaff"/><stop offset=".49" stop-color="#84a3ce"/>
+      <stop offset=".50" stop-color="#3f4f80"/><stop offset=".54" stop-color="#6986b4"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#94b0da"/>
+    </linearGradient>
+    <linearGradient id="fogo" x2="0" y2="1">
+      <stop stop-color="#fff8a3"/><stop offset=".17" stop-color="#ffdd41"/><stop offset=".48" stop-color="#ff9417"/>
+      <stop offset=".51" stop-color="#ff7014"/><stop offset=".9" stop-color="#fc3115"/><stop offset="1" stop-color="#bc132b"/>
+    </linearGradient>
+    <path id="r" d="M0 100V0H77L91 13V50L75 64 94 100H59L43 69H31V100ZM31 23V46H57L61 42V27L57 23Z"/>
+    <path id="o" d="M0 15L16 0H76L92 15V85L76 100H16L0 85ZM32 28V72L36 76H56L60 72V28L56 24H36Z"/>
+    <path id="a" d="M0 100L24 0H78L101 100H68L65 83H36L32 100ZM40 61H61L52 21H49Z"/>
+    <g id="cima" transform="translate(92 0) scale(.94 1)">
+      <use xlink:href="#r"/><use xlink:href="#o" x="99"/>
+      <path transform="translate(198 0)" d="M0 0H73L92 17V83L73 100H0ZM32 24V76H54L60 70V30L54 24Z"/>
+      <use xlink:href="#o" x="297"/>
+      <path d="M392 0H426L441 72H444L459 0H492L466 100H418ZM499 0H531V100H499Z"/>
+      <use xlink:href="#a" x="537"/>
+    </g>
+    <g id="baixo" transform="translate(51 104) scale(1.22 1.39)">
+      <path d="M0 0H79L91 12V39L80 49 94 59V87L80 100H0ZM31 21V40H56L60 36V25L56 21ZM31 59V79H57L61 75V63L57 59Z"/>
+      <use xlink:href="#r" x="101"/>
+      <path d="M200 0H233V70L238 75H256L261 70V0H293V85L277 100H216L200 85ZM300 0H393V26H363V100H330V26H300Z"/>
+      <use xlink:href="#a" x="378"/>
+      <path d="M485 0H518V74H567V100H485Z"/>
+    </g>
+    <g id="logo"><use xlink:href="#cima"/><use xlink:href="#baixo"/></g>
+    <path id="estrela" d="M0-27L3-4 22 0 3 3 0 26 -3 3 -22 0 -3-4Z"/>
+  </defs>
+  <g transform="translate(34 37) rotate(-3 382 120) skewX(-13)" fill-rule="evenodd" stroke-linejoin="round">
+    <path fill="#ffbd1d" d="M-7 11H108V34ZM5 47H105V67ZM31 78H106V92ZM670 10H776L670 34ZM670 47H757L670 67ZM670 78H727L670 92Z"/>
+    <use xlink:href="#logo" y="14" stroke="#100d21" stroke-width="25" fill="#100d21"/>
+    <use xlink:href="#logo" y="7" stroke="#100d21" stroke-width="26" fill="#100d21"/>
+    <use xlink:href="#logo" stroke="#100d21" stroke-width="26" fill="#100d21"/>
+    <use xlink:href="#logo" stroke="#ffce6a" stroke-width="12"/>
+    <use xlink:href="#logo" stroke="#150f24" stroke-width="8"/>
+    <use xlink:href="#cima" stroke="#ecf7ff" stroke-width="1.6" fill="url(#metal)"/>
+    <use xlink:href="#baixo" stroke="#ffdc46" stroke-width="1.6" fill="url(#fogo)"/>
+    <g fill="#fff"><use xlink:href="#estrela" x="168" y="2"/><use xlink:href="#estrela" x="615" y="103"/></g>
+  </g>
+</svg>
