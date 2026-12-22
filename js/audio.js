@@ -3,15 +3,17 @@ const chaveMudo='rodoviaBrutal.mudo';
 const chaveMusica='rodoviaBrutal.musica';
 const URL_TRILHA='./assets/sons/trilha.mp3';
 
-let ctx, master, ruido, motor, corrida=false, mudo=false, musicaAtiva=true, pitch=1;
+let ctx, master, compressor, ruido, motor, corrida=false, mudo=false, musicaAtiva=true, pitch=1;
 let voz, geracao=0, proximaVoz=0, ultimaBatida=-1;
 const gravacoes=new Map();
 
 // Estado da trilha sonora (MP3 opcional ou rock anos 2000 sintetizado).
-let musicaGanho, guitarraBus, distorcaoGuitarra, baixoBus, bateriaBus;
+let musicaGanho, musicaSaida, guitarraBus, distorcaoGuitarra, baixoBus, bateriaBus;
 let trilhaTimer=null, proximoPasso=0, passoAtual=0;
 let mp3Estado='pendente'; // 'pendente' | 'carregando' | 'pronto' | 'ausente'
 let mp3Buffer=null, mp3Fonte=null, mp3Inicio=0, mp3Pausa=0;
+
+const VOLUME_MUSICA=.208; // 20% abaixo de .26
 
 try { mudo=localStorage.getItem(chaveMudo)==='1'; } catch {}
 try {
@@ -21,7 +23,7 @@ try {
 } catch {}
 
 const audivel=()=>corrida && !document.hidden && !mudo;
-const musicaAudivel=()=>audivel() && musicaAtiva;
+const musicaAudivel=()=>!document.hidden && !mudo && musicaAtiva;
 const pronto=()=>audivel() && ctx?.state==='running';
 
 function volume() {
@@ -91,8 +93,7 @@ botoesSom();
 botoesMusica();
 document.addEventListener('visibilitychange',volume);
 window.addEventListener('keydown',e=>{
-  if (e.code==='KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey &&
-      (corrida || !document.getElementById('menu').hidden)) alternarSom();
+  if (e.code==='KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey) alternarSom();
 });
 
 // Executar diretamente no gesto, inclusive ao voltar de uma interrupção do iOS.
@@ -102,9 +103,11 @@ export function liberarAudio() {
   try {
     if (!ctx) {
       ctx=new Contexto();
+      compressor=ctx.createDynamicsCompressor();
+      compressor.connect(ctx.destination);
       master=ctx.createGain();
       master.gain.value=0;
-      master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+      master.connect(compressor);
       ruido=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
       const dados=ruido.getChannelData(0);
       for(let i=0;i<dados.length;i++) dados[i]=Math.random()*2-1;
@@ -117,11 +120,13 @@ export function liberarAudio() {
     }
     const pulso=ctx.createBufferSource();
     pulso.buffer=ctx.createBuffer(1,1,ctx.sampleRate);
-    pulso.connect(master);
+    pulso.connect(compressor);
     pulso.start();
   } catch { /* O jogo continua em navegadores sem áudio disponível. */ }
 }
-for (const evento of ['touchend','click','keydown']) {
+// Tenta iniciar assim que o jogo carrega (funciona onde autoplay é permitido).
+liberarAudio();
+for (const evento of ['pointerdown','touchend','click','keydown']) {
   document.addEventListener(evento,liberarAudio,{capture:true,passive:true});
 }
 
@@ -156,9 +161,12 @@ function curvaDistorcao(quantidade) {
 }
 
 function criarBarramentoMusica() {
+  musicaSaida=ctx.createGain();
+  musicaSaida.gain.value=.72;
+  musicaSaida.connect(compressor);
   musicaGanho=ctx.createGain();
   musicaGanho.gain.value=0;
-  musicaGanho.connect(master);
+  musicaGanho.connect(musicaSaida);
 
   // Guitarra base com distorção suave + simulação de gabinete 4x12 (não estridente).
   guitarraBus=ctx.createGain();
@@ -492,7 +500,7 @@ function atualizarMusica() {
   if (musicaAudivel() && ctx.state==='running') {
     if (mp3Estado==='pendente') tentarCarregarMp3();
     musicaGanho.gain.cancelScheduledValues(agora);
-    musicaGanho.gain.setTargetAtTime(.26,agora,.12);
+    musicaGanho.gain.setTargetAtTime(VOLUME_MUSICA,agora,.12);
     if (mp3Estado==='pronto') {
       pararSynth();
       iniciarMp3();
