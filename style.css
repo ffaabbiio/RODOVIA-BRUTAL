@@ -45,24 +45,9 @@ button:hover { filter: brightness(1.24); }
 button:active { transform: scale(.96); }
 #pausa, #odometro { display: flex; align-items: center; justify-content: center; background: var(--vidro); border: 1px solid #ffffff40; box-shadow: 0 3px 10px #19133326; border-radius: 32px; }
 #pausa { width: 46px; height: 46px; }
-#combate {
-  position: absolute; top: calc(100% + 9px); left: 50%; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 13px;
-  background: var(--vidro); border: 1px solid #ffffff30; border-radius: 20px; padding: 7px 14px;
-}
-#equipamento { color: var(--sol); font-weight: 900; font-style: italic; }
-#usos { border-left: 1px solid #ffffff55; padding-left: 10px; font-variant-numeric: tabular-nums; }
-#combate.armado #equipamento { color: #65ffe4; }
-#combate.armado #usos { font-weight: 900; }
-@media (min-width: 930px) {
-  #combate { left: auto; right: calc(var(--margem) + 60px); top: max(18px, 3.5vh, env(safe-area-inset-top)); transform: translateY(6px); }
-}
-@media(max-width: 600px), (max-height: 500px) {
-  #combate { font-size: 11px; padding: 5px 10px; gap: 7px; top: calc(100% + 5px); }
-  #usos { padding-left: 7px; }
-}
+#combate { display: none !important; }
 svg { width: 22px; height: 22px; }
-#odometro { position: absolute; left: 50%; transform: translateX(-50%); padding: 9px 20px; gap: 7px; font-size: 21px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums; }
+#odometro { position: absolute; left: auto; right: calc(max(var(--margem), env(safe-area-inset-right)) + 56px); top: max(18px, 3.5vh, env(safe-area-inset-top)); padding: 9px 20px; gap: 7px; font-size: 21px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums; }
 #odometro svg { transform: skew(-10deg); color: var(--sol); margin-right: 3px; }
 small { font-size: .59em; color: #dedbef; margin-top: 5px; }
 #painel { transform: skew(-11deg); filter: drop-shadow(0 3px 3px #23143f99); padding-left: 4px; }
@@ -79,9 +64,9 @@ kbd { display: inline-grid; place-items: center; min-width: 27px; height: 26px; 
 #menu, #carga { display: grid; place-items: center; text-align: center; background: #100c28ac; }
 #carga { padding: 2em; background: #211736; }
 @media(max-width: 600px), (max-height: 500px) {
-  #odometro { font-size: 16px; gap: 4px; padding: 8px 12px; }
+  #odometro { font-size: 15px; gap: 4px; padding: 7px 11px; right: calc(max(var(--margem), env(safe-area-inset-right)) + 47px); }
   #pausa { width: 39px; height: 39px; }
-  #odometro svg { width: 16px; height: 16px; }
+  #odometro svg { width: 15px; height: 15px; }
   #dica { font-size: 12px; bottom: max(12px, env(safe-area-inset-bottom)); gap: 4px; }
   .vel { font-size: clamp(30px,9vw,42px); }
   .barra { width: clamp(80px,24vw,112px); margin-top: 6px; }
@@ -110,7 +95,7 @@ kbd { display: inline-grid; place-items: center; min-width: 27px; height: 26px; 
 }
 @media(max-width: 600px) {
   #posicao { padding-right: 6px; margin-right: 2px; }
-  #odometro { left: 55%; padding: 8px; }
+  #odometro { padding: 7px 9px; }
   .lado { font-size: 12px; padding: 0 5px; min-width: 27px; line-height: 24px; }
 }
 @media(max-width: 360px) {
@@ -317,9 +302,9 @@ meter::-moz-meter-bar { background:var(--ouro); }
 #menu #somPausa { top:max(18px,env(safe-area-inset-top)); }
 #menu #musicaPausa { top:max(18px,env(safe-area-inset-top)); right:calc(max(var(--margem),env(safe-area-inset-right)) + 48px); }
 #menu.final #somPausa, #menu.final #musicaPausa { display:none; }
-@media(max-width:460px) {
-  #somHud { top:calc(max(18px,3.5vh,env(safe-area-inset-top)) + 80px); }
-  #musicaHud { top:calc(max(18px,3.5vh,env(safe-area-inset-top)) + 128px); }
+@media(max-width:460px), (max-height:500px) {
+  #somHud { width:36px; height:36px; top:calc(max(18px,3.5vh,env(safe-area-inset-top)) + 47px); }
+  #musicaHud { width:36px; height:36px; top:calc(max(18px,3.5vh,env(safe-area-inset-top)) + 90px); }
 }
 
 
