@@ -79,8 +79,8 @@ kbd { display: inline-grid; place-items: center; min-width: 27px; height: 26px; 
   box-shadow: 0 3px 12px #100d2566;
 }
 #aviso {
-  top: 22%; left: 50%; transform: translateX(-50%) skew(-8deg);
-  padding: 7px 16px; border-radius: 5px; white-space: nowrap; font-size: clamp(13px,2vw,24px);
+  top: max(18px, 3.5vh, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) skew(-8deg);
+  padding: 6px 14px; border-radius: 5px; white-space: nowrap; font-size: clamp(12px,1.9vw,21px);
 }
 .lado {
   top: 57%; border-radius: 24px; min-width: 34px; line-height: 30px;
@@ -103,7 +103,7 @@ kbd { display: inline-grid; place-items: center; min-width: 27px; height: 26px; 
   #odometro { font-size: 14px; }
 }
 @media(max-height: 470px) {
-  #aviso { top: 34%; }
+  #aviso { top: max(12px, 3vh, env(safe-area-inset-top)); font-size: clamp(11px, 1.8vw, 15px); padding: 4px 11px; }
 }
 #inicio, #garagem, #contagem {
   position: fixed; inset: 0; width: 100%; height: 100%;
@@ -247,17 +247,18 @@ meter::-moz-meter-bar { background:var(--ouro); }
 #turbo { position:absolute; top:100%; margin-top:4px; color:#14152a; background:#5afbf4; box-shadow:0 0 14px #63f5ff; }
 #painel:has(#turbo:not([hidden])) #nivel { background:#4dfff5; }
 #marco {
-  position:absolute; top:max(15vh,105px); left:50%; transform:translateX(-50%) skewX(-10deg);
-  padding:.55em 1.4em; color:white; background:linear-gradient(110deg,#100d28fa,#292146ed);
+  position:absolute; top:max(18px,3.5vh,env(safe-area-inset-top)); left:50%; transform:translateX(-50%) skewX(-10deg);
+  padding:.45em 1.2em; color:white; background:linear-gradient(110deg,#100d28fa,#292146ed);
   border-left:.38em solid var(--sol); border-right:.38em solid var(--sol);
-  font-size:clamp(16px,2.5vw,36px); font-weight:1000; white-space:nowrap;
+  font-size:clamp(14px,2.2vw,28px); font-weight:1000; white-space:nowrap;
   text-transform:uppercase; pointer-events:none; box-shadow:0 7px 24px #0e06184a;
 }
 #marco b { color:var(--sol); }
-#marco:not([hidden]) + #aviso { top:40%; }
+#marco:not([hidden]) + #aviso { top:calc(max(18px,3.5vh,env(safe-area-inset-top)) + 48px); }
 @media(max-width:1080px) {
   #corrida:has(#marco:not([hidden])) #combate { visibility:hidden; }
-  #marco { top:max(14vh,68px); font-size:clamp(14px,2.3vw,23px); }
+  #marco { top:max(16px,3.2vh,env(safe-area-inset-top)); font-size:clamp(12px,2.1vw,20px); }
+  #marco:not([hidden]) + #aviso { top:calc(max(16px,3.2vh,env(safe-area-inset-top)) + 36px); }
   #combate { top:calc(max(18px, 3.5vh, env(safe-area-inset-top)) + 47px); }
 }
 #menu.final section { width:min(92vw,470px); }
@@ -272,14 +273,17 @@ meter::-moz-meter-bar { background:var(--ouro); }
   .final #titulo { padding:0; }
   #resultado { gap:5px; margin:10px 0; font-size:14px; }
   #menu.final button { margin-top:9px; padding:10px; }
-  #marco { top:26vh; }
+  #marco { top:max(12px,3vh,env(safe-area-inset-top)); font-size:clamp(12px,2vw,17px); padding:.34em 1em; }
+  #marco:not([hidden]) + #aviso { top:calc(max(12px,3vh,env(safe-area-inset-top)) + 31px); }
 }
 @media (max-width:460px) {
   #combate { left:auto; right:max(var(--margem),env(safe-area-inset-right)); transform:none; }
   #estadoMoto { gap:4px; }
   #integridade { gap:2px; }
   #integridade i { width:9px; height:9px; }
-  #marco { font-size:4.45vw; top:max(14vh,calc(max(18px,env(safe-area-inset-top)) + 80px)); }
+  #marco { font-size:4.2vw; top:calc(max(18px,env(safe-area-inset-top)) + 54px); }
+  #aviso { top:calc(max(18px,env(safe-area-inset-top)) + 54px); }
+  #marco:not([hidden]) + #aviso { top:calc(max(18px,env(safe-area-inset-top)) + 90px); }
   #resultado { font-size:14px; }
   #menu.final section { padding:22px 16px; }
 }
