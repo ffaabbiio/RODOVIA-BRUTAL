@@ -13,7 +13,7 @@ let trilhaTimer=null, proximoPasso=0, passoAtual=0;
 let mp3Estado='pendente'; // 'pendente' | 'carregando' | 'pronto' | 'ausente'
 let mp3Buffer=null, mp3Fonte=null, mp3Inicio=0, mp3Pausa=0;
 
-const VOLUME_MUSICA=.208; // 20% abaixo de .26
+const VOLUME_MUSICA=.166; // 20% abaixo de .208
 
 try { mudo=localStorage.getItem(chaveMudo)==='1'; } catch {}
 try {
@@ -103,6 +103,7 @@ export function liberarAudio() {
   try {
     if (!ctx) {
       ctx=new Contexto();
+      ctx.onstatechange=()=>{ if (ctx?.state==='running') atualizarMusica(); };
       compressor=ctx.createDynamicsCompressor();
       compressor.connect(ctx.destination);
       master=ctx.createGain();
@@ -126,7 +127,7 @@ export function liberarAudio() {
 }
 // Tenta iniciar assim que o jogo carrega (funciona onde autoplay é permitido).
 liberarAudio();
-for (const evento of ['pointerdown','touchend','click','keydown']) {
+for (const evento of ['pointerdown','touchstart','touchend','click','keydown']) {
   document.addEventListener(evento,liberarAudio,{capture:true,passive:true});
 }
 
