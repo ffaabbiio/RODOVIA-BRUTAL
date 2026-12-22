@@ -32,7 +32,7 @@ const estrada = criarEstrada(cena);
 const parametros = new URLSearchParams(location.search);
 
 const TELA_INICIAL = 'TELA_INICIAL', SELECAO = 'SELECAO', CORRIDA = 'CORRIDA', PAUSADO = 'PAUSADO';
-const FIM='FIM_DE_CORRIDA';
+const FIM='FIM_DE_CORRIDA', PLACAR='PLACAR';
 const padrao = AMIGOS.find(a => a.id===parametros.get('piloto')) ?? PERSONAGEM_PADRAO;
 const preferida = MOTOS.find(m => m.nome===parametros.get('moto')) ?? padrao.moto;
 const fisica = criarRagdolls(cena);
@@ -47,7 +47,7 @@ let estado, moto, rivais, montagem, versao=0, preparando=false;
 let anterior=0, distancia=0, impacto=0, dica=7, passeio=0, largada=0;
 let usouAtalho=false;
 const carga = porId('carga'), aviso = porId('carregando'), contagem = porId('contagem');
-const ui = criarUI(padrao,preferida,{ abrir, montar, correr, pausar, continuar, sair, repetir });
+const ui = criarUI(padrao,preferida,{ abrir, montar, correr, pausar, continuar, sair, repetir, verPlacar });
 const controles = criarControles(tela,navegar,()=>estado===CORRIDA,modo=>{
   porId('touch').hidden = modo!=='toque';
   porId('dica').innerHTML = {
@@ -64,9 +64,10 @@ function mudar(proximo) {
   anterior=0;
   controles.limpar();
   porId('inicio').hidden=estado!==TELA_INICIAL;
-  porId('garagem').hidden=estado!==SELECAO;
+  porId('garagem').hidden=estado!==SELECAO && estado!==PLACAR;
   porId('corrida').hidden=estado!==CORRIDA;
-  porId('menu').hidden=estado!==PAUSADO && estado!==FIM;
+  porId('menu').hidden=estado!==PAUSADO && estado!==FIM && estado!==PLACAR;
+  if (estado!==PLACAR) porId('menu').classList.remove('placar');
   vitrine.raiz.visible=luzVitrine.visible=estado===TELA_INICIAL;
 }
 function navegar(acao) {
@@ -74,13 +75,19 @@ function navegar(acao) {
   if (estado===TELA_INICIAL) abrir();
   else if (estado===CORRIDA) {
     if (acao==='pausa') pausar();
-  } else ui.navegar(acao,estado===PAUSADO || estado===FIM);
+  } else ui.navegar(acao,estado===PAUSADO || estado===FIM || estado===PLACAR);
 }
 function abrir() {
   if (estado!==TELA_INICIAL) return;
   liberarAudio();
   mudar(SELECAO);
   ui.abrir();
+}
+function verPlacar() {
+  if (estado!==SELECAO || preparando) return;
+  liberarAudio();
+  mudar(PLACAR);
+  ui.verPlacar();
 }
 function pausar() {
   if (estado!==CORRIDA) return;
@@ -89,6 +96,7 @@ function pausar() {
 }
 function continuar() {
   if (estado===PAUSADO) mudar(CORRIDA);
+  else if (estado===PLACAR) mudar(SELECAO);
 }
 function descartarPrevia() {
   montagem?.moto.descartar();
@@ -339,7 +347,7 @@ function contar(delta) {
 
 function quadro(agora) {
   const entrada=controles.ler();
-  if (estado===PAUSADO || estado===FIM) return;
+  if (estado===PAUSADO || estado===FIM || estado===PLACAR) return;
   const delta=anterior ? Math.min(.1,(agora-anterior)*.001) : 1/60;
   anterior=agora;
   if (delta<=0) return;

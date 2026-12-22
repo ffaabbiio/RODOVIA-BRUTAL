@@ -143,6 +143,14 @@ kbd { display: inline-grid; place-items: center; min-width: 27px; height: 26px; 
 }
 #garagem h1 { position:absolute; top:max(5vh,env(safe-area-inset-top)); left:5vw;
   font-size:clamp(30px,min(5.2vw,7vh),84px); text-shadow:0 .09em #11162c; }
+#verPlacar {
+  position:absolute; top:max(5vh,env(safe-area-inset-top)); right:max(5vw,env(safe-area-inset-right));
+  display:flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px;
+  border:1px solid var(--ouro); background:#101831dd; color:var(--ouro);
+  font:italic 900 clamp(12px,1.8vh,16px) 'Arial Black',Arial,sans-serif; letter-spacing:.04em;
+  box-shadow:0 4px 14px #03041166;
+}
+#verPlacar svg { width:18px; height:18px; flex:none; }
 #garagem h1 i, #correr i {
   display:inline-block; width:1.02em; height:.72em; margin-right:.26em; transform:skewX(-21deg);
   background:repeating-linear-gradient(90deg,var(--ouro) 0 24%,transparent 24% 36%);
@@ -211,6 +219,7 @@ meter::-moz-meter-bar { background:var(--ouro); }
 @media(max-aspect-ratio: 11/10) {
   #garagem { background:linear-gradient(transparent 42%,#090e21 82%); }
   #garagem h1 { top:max(2.3vh,env(safe-area-inset-top)); font-size:clamp(23px,4vh,50px); }
+  #verPlacar { top:max(2.3vh,env(safe-area-inset-top)); right:max(5vw,env(safe-area-inset-right)); padding:8px 12px; }
   .opcoes { width:min(90%,490px); right:50%; top:auto; bottom:max(3vh,env(safe-area-inset-bottom)); transform:translateX(50%); gap:1.45vh; }
   .seletor { padding:1.35vh 5%; }
   .troca { margin:.6vh 0; }
@@ -313,6 +322,14 @@ meter::-moz-meter-bar { background:var(--ouro); }
 
 
 #placar { display:none; }
+#menu.placar section { width:min(92vw,440px); padding:clamp(18px,3.5vh,28px) clamp(16px,3vw,26px); }
+#menu.placar #placar { display:block; margin-top:8px; }
+#menu.placar #resultado, #menu.placar #envio, #menu.placar #teste,
+#menu.placar #sair, #menu.placar #somPausa, #menu.placar #musicaPausa { display:none !important; }
+#menu.placar #titulo { font-size:clamp(24px,4vh,34px); padding-bottom:6px; }
+#menu.placar #placar h2 { display:none; }
+#menu.placar { overflow-y:auto; align-items:safe center; padding:12px 0; }
+#menu.placar, #menu.placar * { touch-action:pan-y; }
 #menu.final {
   top:var(--topo,0); height:var(--altura,100%); overflow-y:auto;
   align-items:safe center; padding:12px 0;

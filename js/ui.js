@@ -41,6 +41,19 @@ function mostrarPlacar(lista,novo) {
   return marcado;
 }
 
+function consultarPlacarSomente() {
+  const atual=++sessao;
+  id('envio').hidden=true;
+  mostrarPlacar([]);
+  statusPlacar.textContent='Carregando…';
+  carregarPlacar().then(lista=>{
+    if (sessao!==atual) return;
+    mostrarPlacar(lista);
+    statusPlacar.textContent=offline ? (lista.length?'Offline · Placar salvo':'Placar indisponível') :
+      lista.length?'':'Ainda não há recordes.';
+  });
+}
+
 function abrirPlacar(metros,nivel,derrubadas,teste) {
   const atual=++sessao, distancia=Number((metros/1000).toFixed(2));
   let enviando=false;
@@ -111,7 +124,7 @@ export function criarUI(jogador,modelo,acoes) {
   let piloto = AMIGOS.indexOf(jogador), moto = MOTOS.indexOf(modelo);
   const seletores = [id('piloto'),id('modeloMoto')];
   const garagem = [...seletores,id('correr')], pausa = [id('voltar'),id('sair')];
-  let foco = 0, fim=false, tempoMarco=0;
+  let foco = 0, fim=false, modoPlacar=false, tempoMarco=0;
   function destacar(lista,i) {
     foco = circular(i,lista.length);
     lista.forEach((el,j) => el.classList.toggle('foco',j===foco));
@@ -141,14 +154,16 @@ export function criarUI(jogador,modelo,acoes) {
     b.onclick = () => trocar(i,j ? 1 : -1);
   }));
   id('correr').onclick = acoes.correr;
+  id('verPlacar').onclick = acoes.verPlacar;
   id('pausa').onclick = acoes.pausar;
   pausa[0].onclick = () => fim ? acoes.repetir() : acoes.continuar();
   pausa[1].onclick = acoes.sair;
   for (const [i,b] of pausa.entries()) b.onpointermove = () => destacar(pausa,i);
   const final=[...pausa,salvar];
   function navegar(acao,pausado) {
+    const emPlacar=pausado && modoPlacar;
     const podeSalvar=fim && !id('envio').hidden && !salvar.disabled;
-    const lista = pausado ? (podeSalvar ? final : pausa) : garagem;
+    const lista = emPlacar ? [pausa[0]] : pausado ? (podeSalvar ? final : pausa) : garagem;
     if (pausado && foco>=lista.length) destacar(lista,0);
     if (pausado && podeSalvar && (acao==='esquerda'||acao==='direita')) {
       const i=AMIGOS.findIndex(a=>a.nome.toUpperCase()===campo.value);
@@ -156,10 +171,11 @@ export function criarUI(jogador,modelo,acoes) {
       destacar(final,2);
       salvar.scrollIntoView({block:'nearest'});
     }
-    if (pausado && !fim && (acao==='esquerda'||acao==='direita')) id('somPausa').click();
+    if (pausado && !fim && !emPlacar && (acao==='esquerda'||acao==='direita')) id('somPausa').click();
     if (acao==='cima' || acao==='baixo') destacar(lista,foco+(acao==='cima'?-1:1));
     if (acao==='confirmar' || acao==='start') {
-      if (pausado && foco===2 && !campo.value.trim()) campo.focus();
+      if (emPlacar) acoes.continuar();
+      else if (pausado && foco===2 && !campo.value.trim()) campo.focus();
       else if (pausado) lista[foco].click();
       else acoes.correr();
     }
@@ -181,13 +197,27 @@ export function criarUI(jogador,modelo,acoes) {
     abrir() { destacar(garagem,0); mostrar(); },
     pausar(final=false) {
       fim=final;
+      modoPlacar=false;
       salvar.classList.remove('foco');
       id('menu').scrollTop=0;
+      id('menu').classList.remove('placar');
       id('menu').classList.toggle('final',fim);
       id('resultado').hidden=!fim;
       id('titulo').textContent=fim?'FIM DE CORRIDA':'PAUSADO';
       pausa[0].textContent=fim?'CORRER NOVAMENTE':'CONTINUAR';
       destacar(pausa,0);
+    },
+    verPlacar() {
+      fim=false;
+      modoPlacar=true;
+      id('menu').scrollTop=0;
+      id('menu').classList.remove('final');
+      id('menu').classList.add('placar');
+      id('resultado').hidden=true;
+      id('titulo').textContent='TOP 10';
+      pausa[0].textContent='VOLTAR';
+      destacar([pausa[0]],0);
+      consultarPlacarSomente();
     },
     resultado,
     nivel(n,anunciar,marco=n.inicio) {
