@@ -6,7 +6,7 @@ import { carregarPersonagem } from './personagem.js';
 const { clamp, damp, smoothstep } = T.MathUtils;
 const faixa = PISTA.larguraFaixa;
 const limite = LIMITE_TRILHO-.52;
-const grid = [.42,2.7,9,16,24,34,45,56,69,-9,-17,-26,-36,-47,-59,-72];
+const grid = [.42,2.7,9,16,24,34,45,56,69,-9,-17,-26,-36,-47,-59,-72,-86];
 const armas=Object.keys(ARMAS);
 
 // Uma textura por piloto. Só se redesenha quando muda a barra ou o aviso.
@@ -247,7 +247,7 @@ export async function criarRivais(cena,jogador,progresso,modelo=jogador.moto) {
     // Alterna quem disputa cada lado, trazendo gente do fundo e da frente.
     if (tempo>=troca) {
       const anterior = lista.find(r=>r.posto===vez%2);
-      const entrada = lista.find(r=>r.posto===2+((vez*5+7)%14));
+      const entrada = lista.find(r=>r.posto===2+((vez*7+7)%(lista.length-2)));
       [anterior.posto,entrada.posto] = [entrada.posto,anterior.posto];
       entrada.lado = vez%2 ? 1 : -1;
       troca += 5.7-1.45*nivel.agressividade;
@@ -257,7 +257,7 @@ export async function criarRivais(cena,jogador,progresso,modelo=jogador.moto) {
       if (r.queda) continue;
       if (r.nivel!==nivel.numero) {
         r.nivel=nivel.numero;
-        if (!r.arma && !r.ataque && (r.indice*7)%16<nivel.armados) {
+        if (!r.arma && !r.ataque && (r.indice*7)%lista.length<nivel.armados) {
           r.arma=armas[r.indice%armas.length];
           r.usos=COMBATE.usos;
           r.piloto.equipar(r.arma,false);

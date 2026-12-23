@@ -48,7 +48,7 @@ export const FISICA = {
   retornoQueda: 2.2, invencibilidade: 2, danoRaspao: .25, creditoCarro: 2.5
 };
 
-// Ordem das motos padrão dos amigos. As duas últimas também estão no menu.
+// Ordem das motos padrão dos amigos. Todas estão disponíveis no menu.
 // O terceiro campo ajusta a inclinação do tronco em graus.
 export const MOTOS = [
   ['street', 'esportiva'], ['bros', 'motocross'], ['chopper', 'chopper'],
@@ -71,7 +71,7 @@ export const AMIGOS = [
   ['Ross',    0x901039, .87, 1.01], ['Serjao',  0x18a0bd, .56, 1.03],
   ['Stan',    0xc343ff, .71, 1.02], ['Tads',    0xeff7ff, .60,  .98],
   ['Tig',     0xb7f333, .88, 1.00], ['Vitoss',  0x283353, .58, 1.03],
-  ['Zaca',    0xff8368, .64,  .99]
+  ['Zaca',    0xff8368, .64,  .99], ['Zumpa',   0x76ff12, .76, 1.02]
 ].map(([nome,corMoto,agressividade,velocidade],i) => ({
   id:nome.toLowerCase(), nome, audioQueda:'./assets/sons/gritos/'+nome+'.mp3', arquivoGlb:'./assets/personagens/'+nome+'.glb',
   corMoto, agressividade, velocidade, moto:MOTOS[i]
